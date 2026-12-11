@@ -1,0 +1,43 @@
+validation_id,test_name,description,validation_date,outcome
+1,RI Check: route_id to Dim,"Validate that route_id in '"gold.fact_transit'" exists in the '"dim_route'" table.",2025-10-26,Pass
+2,RI Check: trip_id to Dim,"Validate that trip_id in '"gold.fact_transit'" exists in the '"dim_trip'" table.",2025-10-26,Pass
+3,RI Check: trip_stop_sequence_id to Dim,"Validate that trip_stop_sequence_id in '"gold'".'"fact_transit'" exists in its respective dimension.",2025-10-26,Pass
+4,Cardinality Check: dim_route -> fact_transit,"Validate 1:M relationship between '"dim_route'" (PK) and '"fact_transit'" (FK) based on route_id.",2025-10-26,Pass
+5,Cardinality Check: dim_trip -> fact_transit,"Validate 1:M relationship between '"dim_trip'" (PK) and '"fact_transit'" (FK) based on trip_id.",2025-10-26,Pass
+6,Cardinality Check: dim_stop -> fact_transit,"Validate 1:M relationship between '"dim_stop'" (PK) and '"fact_transit'" (FK) based on stop_id.",2025-10-26,Pass
+7,Cardinality Check: dim_stop_description -> dim_stop,Validate 1:M relationship between two dimension tables.,2025-10-26,Pass
+8,KPI Logic: trips_per_day,Verify trips_per_day calculation against sample data.,2025-10-26,Pass
+9,KPI Logic: riders_per_hour,Verify riders_per_hour calculation against sample data.,2025-10-26,Pass
+10,KPI Logic: riders_per_trip,Verify riders_per_trip calculation against sample data.,2025-10-26,Pass
+11,KPI Logic: operational_cost_per_rider,Verify operational_cost_per_rider calculation against sample data.,2025-10-26,Pass
+12,KPI Logic: operational_cost_per_day,Verify operational_cost_per_day calculation against sample data.,2025-10-26,Pass
+13,KPI Logic: trip_duration,Verify trip_duration calculation against sample data.,2025-10-26,Pass
+14,KPI Logic: route_duration,Verify route_duration calculation against sample data.,2025-10-26,Pass
+15,KPI Logic: load_factor_per_trip,Verify load_factor_per_trip calculation against sample data.,2025-10-26,Pass
+16,KPI Logic: service_span,Verify service_span calculation against sample data.,2025-10-26,Pass
+17,KPI Logic: off_peak_trip_ratio,Verify off_peak_trip_ratio calculation against sample data.,2025-10-26,Pass
+18,KPI Logic: trips_on_peak,Verify trips_on_peak calculation against sample data.,2025-10-26,Pass
+19,KPI Logic: trips_off_peak,Verify trips_off_peak calculation against sample data.,2025-10-26,Pass
+20,Range Check: trips_per_day,Ensure trips_per_day is a positive integer (> 0).,2025-10-26,Pass
+21,Range Check: riders_per_hour,Ensure riders_per_hour is non-negative and realistic.,2025-10-26,Pass
+22,Range Check: operational_cost (All),Ensure all cost metrics are non-negative (>= 0).,2025-10-26,Pass
+23,Range Check: trip_duration,Ensure trip_duration is positive and within reasonable limits.,2025-10-26,Pass
+24,Range Check: route_duration,Ensure route_duration is positive and within reasonable limits.,2025-10-26,Pass
+25,Range Check: load_factor_per_trip,Ensure load_factor_per_trip is a valid ratio (0 < value <= 1).,2025-10-26,Pass
+26,Range Check: service_span,Ensure service_span is non-negative.,2025-10-26,Pass
+27,Range Check: off_peak_trip_ratio,Ensure off_peak_trip_ratio is a valid ratio (0 < value <= 1).,2025-10-26,Pass
+28,Range Check: trips_on_peak,Ensure trips_on_peak is a non-negative integer (>= 0).,2025-10-26,Pass
+29,Range Check: trips_off_peak,Ensure trips_off_peak is a non-negative integer (>= 0).,2025-10-26,Pass
+48,Final Record Count,Confirm final fact and dimension tables contain expected number of records.,2025-10-26,Pass
+32,1. Data Integrity: Missing Critical Data (PK/Cost),"Validate NULLs in essential key fields (trip_id) and core cost metrics (operational_cost_per_day, operational_cost_per_rider",2025-10-26,Pass
+35,2. Data Integrity: Negative Operational Cost,Validate no cost-related fields contain values less than zero.,2025-10-26,Pass
+37,3. Data Integrity: Missing Route Link,Ensure all operational records are tied to a non-NULL route_id.,2025-10-26,Pass
+39,4. Data Range: Unreasonable Route Duration,Ensure route_duration is within a reasonable operating range (0 to 24 hours).,2025-10-26,Pass
+40,5. Agg Accuracy: Trip Duration Reconciliation Mismatch (Fact vs Dim),Validate ft.trip_duration (in HOURS) against the derived trip duration from dim_stop (tolerance 0.01 hours).,2025-10-26,Pass
+41,6. Agg Accuracy: Trip Sum Consistency Mismatch (Peak + Off-Peak),Validate trips_per_day equals the sum of trips_on_peak and trips_off_peak.,2025-10-26,Pass
+42,7. Agg Accuracy: Cost Derivation Mismatch (Cost/Rider * Riders),Validate Cost/Day = (Cost/Rider * Riders/Day) within 0.01 tolerance.,2025-10-26,Pass
+43,8. Agg Accuracy: Ridership Derivation Mismatch (Riders/Day / Hours/Day),Validate riders_per_hour = (riders_per_day / hours_per_day) with a tolerance of 1.,2025-10-26,Pass
+44,9. Agg Accuracy: Inconsistent Load Factor within Trip,Check that the load_factor_per_trip is consistent for all records belonging to the same trip_id.,2025-10-26,Pass
+45,10. Agg Accuracy: Ridership Derivation Mismatch (Riders/Day / Trips/Day),Validate riders_per_trip = (riders_per_day / trips_per_day) with a tolerance of 1.,2025-10-26,Pass
+46,11. Agg Accuracy: Off-Peak Ratio Derivation Mismatch,Validate off_peak_trip_ratio equals (trips_off_peak / total_trips) within a 0.000001 tolerance.,2025-10-26,Pass
+47,12. Agg Accuracy: Inconsistent Kilometres Per Day within Route,Validate kilometres_per_day is consistent across all records for the same route_id.,2025-10-26,Pass
